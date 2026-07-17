@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bekon Executor — GitHub Hosting Tutorial</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d1117; color: #e6edf3; font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.7; }
+  .container { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 28px; font-weight: 700; color: #f0f6fc; border-bottom: 1px solid #21262d; padding-bottom: 14px; margin-bottom: 32px; }
+  h2 { font-size: 20px; font-weight: 600; color: #f0f6fc; margin: 40px 0 14px; }
+  h3 { font-size: 16px; font-weight: 600; color: #8b949e; margin: 24px 0 10px; text-transform: uppercase; letter-spacing: .5px; }
+  p { margin-bottom: 12px; color: #c9d1d9; }
+  a { color: #58a6ff; }
+  .step { display: flex; gap: 18px; margin-bottom: 32px; }
+  .step-num { flex-shrink: 0; width: 36px; height: 36px; background: #238636; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: #fff; margin-top: 2px; }
+  .step-body { flex: 1; }
+  .step-body h2 { margin-top: 0; }
+  code { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 2px 7px; font-size: 13px; font-family: 'Consolas', 'SF Mono', monospace; color: #79c0ff; }
+  pre { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 18px 20px; overflow-x: auto; margin: 12px 0 18px; position: relative; }
+  pre code { background: none; border: none; padding: 0; font-size: 13.5px; color: #e6edf3; }
+  .copy-btn { position: absolute; top: 10px; right: 12px; background: #21262d; border: 1px solid #30363d; color: #8b949e; font-size: 12px; padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: background .15s; }
+  .copy-btn:hover { background: #30363d; color: #e6edf3; }
+  .copy-btn.copied { background: #238636; color: #fff; border-color: #238636; }
+  .note { background: #0d2135; border-left: 3px solid #1f6feb; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; font-size: 14px; color: #79c0ff; }
+  .warn { background: #2d1c00; border-left: 3px solid #d29922; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; font-size: 14px; color: #e3b341; }
+  .success { background: #0c2515; border-left: 3px solid #2ea043; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; font-size: 14px; color: #3fb950; }
+  img { max-width: 100%; border-radius: 8px; border: 1px solid #30363d; margin: 12px 0; }
+  .divider { border: none; border-top: 1px solid #21262d; margin: 48px 0; }
+  ul { padding-left: 22px; color: #c9d1d9; }
+  ul li { margin-bottom: 6px; }
+  .badge { display: inline-block; background: #21262d; border: 1px solid #30363d; border-radius: 12px; padding: 3px 12px; font-size: 12px; color: #8b949e; margin-right: 6px; }
+  .badge.green { background: #0c2515; border-color: #2ea043; color: #3fb950; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🫀 Bekon Executor — GitHub Auto-Update Setup</h1>
+  <p>This makes <code>heart.dll</code> live on GitHub and auto-download every time someone injects. One DLL update on GitHub = everyone gets it instantly.</p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h2>Create a GitHub account (skip if you have one)</h2>
+      <p>Go to <a href="https://github.com" target="_blank">github.com</a> → click <strong>Sign up</strong>. Use any username/email.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h2>Create a new repository</h2>
+      <p>Once logged in:</p>
+      <ul>
+        <li>Click the <strong>+</strong> icon top-right → <strong>New repository</strong></li>
+        <li>Repository name: <code>BekonExecutor</code></li>
+        <li>Set to <strong>Public</strong> (required for raw file access)</li>
+        <li>✅ Check <strong>Add a README file</strong></li>
+        <li>Click <strong>Create repository</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h2>Install Git (skip if already installed)</h2>
+      <p>Download from <a href="https://git-scm.com/download/win" target="_blank">git-scm.com</a> → run the installer with default options.</p>
+      <p>After install, open <strong>Command Prompt</strong> and set your identity once:</p>
+      <pre><code>git config --global user.name "YourName"
+git config --global user.email "your@email.com"</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h2>Push your source code to GitHub</h2>
+      <p>Open <strong>Command Prompt</strong> inside your <code>BekonExecutor</code> folder (the one with <code>BUILD_ME.bat</code>):</p>
+      <pre><code>git init
+git add .
+git commit -m "Bekon Executor source"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/BekonExecutor.git
+git push -u origin main</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>
+      <div class="note">Replace <code>YOUR_USERNAME</code> with your actual GitHub username. GitHub will ask for your password — use a <strong>Personal Access Token</strong> (see step below) not your account password.</div>
+      <h3>How to get a Personal Access Token</h3>
+      <ul>
+        <li>GitHub → top-right avatar → <strong>Settings</strong></li>
+        <li>Left sidebar → <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Tokens (classic)</strong></li>
+        <li>Click <strong>Generate new token (classic)</strong></li>
+        <li>Check ✅ <strong>repo</strong> scope → click <strong>Generate token</strong></li>
+        <li>Copy the token — use it as your password when git asks</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <h2>Build heart.dll</h2>
+      <p>Double-click <code>BUILD_ME.bat</code> — wait for it to finish. You'll get:</p>
+      <ul>
+        <li><code>dist\BekonExecutor.exe</code></li>
+        <li><code>dist\heart.dll</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">6</div>
+    <div class="step-body">
+      <h2>Create a GitHub Release and upload heart.dll</h2>
+      <p>This is what makes heart.dll downloadable via a permanent URL.</p>
+      <ul>
+        <li>Go to your repo on GitHub: <code>github.com/YOUR_USERNAME/BekonExecutor</code></li>
+        <li>Right sidebar → click <strong>Releases</strong> → <strong>Draft a new release</strong></li>
+        <li>Click <strong>Choose a tag</strong> → type <code>v1.0</code> → click <strong>Create new tag: v1.0</strong></li>
+        <li>Release title: <code>v1.0</code></li>
+        <li>Scroll down to <strong>Attach binaries</strong> → drag your <code>dist\heart.dll</code> in</li>
+        <li>Click <strong>Publish release</strong></li>
+      </ul>
+      <div class="success">Your DLL is now permanently live at:<br>
+        <code>https://github.com/YOUR_USERNAME/BekonExecutor/releases/latest/download/heart.dll</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">7</div>
+    <div class="step-body">
+      <h2>Add auto-download to Injector.h</h2>
+      <p>Open <code>executor\src\Injector.h</code>. Add this include at the very top (after the existing includes):</p>
+      <pre><code>#include &lt;wininet.h&gt;</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>
+      <p>Then paste this function <strong>right before</strong> the <code>static Result ManualMap(</code> line:</p>
+      <pre><code>// ── Auto-download heart.dll from GitHub Release ─────────────────────────────
+static bool DownloadHeartDLL(const std::wstring& destPath) {
+    // !! Replace YOUR_USERNAME with your actual GitHub username !!
+    const wchar_t* url =
+        L"https://github.com/YOUR_USERNAME/BekonExecutor/releases/latest/download/heart.dll";
+
+    HINTERNET hNet = InternetOpenW(L"BekonExecutor/1.0",
+        INTERNET_OPEN_TYPE_DIRECT, nullptr, nullptr, 0);
+    if (!hNet) return false;
+
+    HINTERNET hUrl = InternetOpenUrlW(hNet, url, nullptr, 0,
+        INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE, 0);
+    if (!hUrl) { InternetCloseHandle(hNet); return false; }
+
+    HANDLE hFile = CreateFileW(destPath.c_str(), GENERIC_WRITE, 0,
+        nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (hFile == INVALID_HANDLE_VALUE) {
+        InternetCloseHandle(hUrl);
+        InternetCloseHandle(hNet);
+        return false;
+    }
+
+    BYTE  buf[8192];
+    DWORD read = 0;
+    while (InternetReadFile(hUrl, buf, sizeof(buf), &read) && read > 0)
+        WriteFile(hFile, buf, read, &read, nullptr);
+
+    CloseHandle(hFile);
+    InternetCloseHandle(hUrl);
+    InternetCloseHandle(hNet);
+    return true;
+}</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">8</div>
+    <div class="step-body">
+      <h2>Call DownloadHeartDLL in main.cpp before injection</h2>
+      <p>Open <code>executor\src\main.cpp</code>. Find the Inject button click handler — look for the call to <code>Injector::ManualMap</code>.</p>
+      <p>Add this block <strong>right above</strong> that call:</p>
+      <pre><code>// Auto-download heart.dll from GitHub if missing or update available
+if (!std::filesystem::exists(g_DllPath)) {
+    g_Log.push_back("[*] Downloading heart.dll from GitHub...");
+    if (Injector::DownloadHeartDLL(g_DllPath)) {
+        g_Log.push_back("[+] heart.dll downloaded OK");
+    } else {
+        g_Log.push_back("[!] Download failed — check internet connection");
+    }
+}</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>
+      <div class="note"><code>g_DllPath</code> is the <code>std::wstring</code> holding the path to <code>heart.dll</code>. The exact variable name is in your <code>main.cpp</code> — search for <code>heart.dll</code> to find it. Use whatever variable name is already there.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">9</div>
+    <div class="step-body">
+      <h2>Add wininet.lib to BUILD_ME.bat</h2>
+      <p>It's already there. The bat file already links <code>wininet.lib</code>. Nothing to do.</p>
+      <div class="success">✓ wininet.lib already present in BUILD_ME.bat</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">10</div>
+    <div class="step-body">
+      <h2>Rebuild and test</h2>
+      <ol style="padding-left:20px; color:#c9d1d9;">
+        <li>Run <code>BUILD_ME.bat</code> → get new <code>dist\BekonExecutor.exe</code></li>
+        <li>Delete <code>heart.dll</code> from dist (to test the auto-download)</li>
+        <li>Run <code>BekonExecutor.exe</code> → log in → click Inject</li>
+        <li>The console should show <code>[*] Downloading heart.dll from GitHub...</code> then <code>[+] downloaded OK</code></li>
+        <li>Injection proceeds → in-game notification appears</li>
+      </ol>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Updating heart.dll after changes</h2>
+  <p>Every time you change <code>dllmain.cpp</code> and need to push a new DLL:</p>
+  <pre><code># 1. Rebuild
+BUILD_ME.bat
+
+# 2. Go to GitHub repo → Releases → Edit v1.0
+#    Delete old heart.dll asset → upload new dist\heart.dll → Update release
+
+# OR: create a new release tag (v1.1, v1.2...) — the /latest/ URL always points to newest</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>
+  <p>That's it. Next time anyone clicks Inject, they get the new DLL automatically.</p>
+
+  <hr class="divider">
+
+  <h2>Keeping source code updated on GitHub</h2>
+  <p>After any code change:</p>
+  <pre><code>git add .
+git commit -m "describe what changed"
+git push</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>
+  <div class="warn">Never commit <code>dist\BekonExecutor.exe</code> or <code>dist\heart.dll</code> to git directly. Upload DLLs only as Release assets. Add <code>dist/</code> to your <code>.gitignore</code>.</div>
+  <pre><code># Create a .gitignore file in your project root with this content:
+dist/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+session.bin
+bekon_session.bin</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>
+
+</div>
+
+<script>
+function copyCode(btn) {
+  const pre = btn.parentElement;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
